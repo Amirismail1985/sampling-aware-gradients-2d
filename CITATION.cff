@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the article and the software."
+title: "gridgrad2d: grid-dependence tests of sampling-aware seismic gradient attributes on 2D lines"
+version: 1.0.0
+date-released: 2026-12-01
+license: MIT
+authors:
+  - family-names: Ismail
+    given-names: Amir
+    email: amir_ismail@science.capu.edu.eg
+    affiliation: "Geology Department, Faculty of Science, Capital University, Cairo, Egypt"
+repository-code: "https://github.com/Amirismail1985/sampling-aware-gradients-2d"
