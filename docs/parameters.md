@@ -6,7 +6,7 @@ All parameters are set in **Step 2** of `notebooks/gridgrad2d_workflow.ipynb` (t
 
 | Variable | Default | Meaning |
 |---|---|---|
-| `GRIDGRAD_MODE` | `synthetic` | `synthetic` runs on two lines cut from the SeisGrad channel model; `segy` reads your SEG-Y files |
+| `GRIDGRAD_MODE` | `synthetic` | `synthetic` runs on two lines cut from the SeisGrad channel model; `dataset` runs on the bundled synthetic field dataset (`synthetic_data/`); `segy` reads your SEG-Y files |
 | `GRIDGRAD_BASE_DIR` | repository folder | project folder; SEG-Y files are expected in `<BASE_DIR>/data` |
 | `GRIDGRAD_OUT_DIR` | `<BASE_DIR>/output/<MODE>` | folder that receives every table, figure and settings file |
 | `GRIDGRAD_FIG_DPI` | `600` | resolution of the saved images |

@@ -2,7 +2,8 @@
 
 Examples
 --------
-python scripts/run_notebook.py                         # synthetic demonstration, no data needed
+python scripts/run_notebook.py                         # small synthetic demonstration, no data needed
+python scripts/run_notebook.py --mode dataset          # bundled synthetic field dataset (three SEG-Y lines, well, true margins)
 python scripts/run_notebook.py --mode segy --base-dir /path/to/project
 python scripts/run_notebook.py --dpi 300 --out output/test
 """
@@ -18,7 +19,7 @@ NB = ROOT / "notebooks" / "gridgrad2d_workflow.ipynb"
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--mode", choices=["synthetic", "segy"], default="synthetic")
+    p.add_argument("--mode", choices=["synthetic", "dataset", "segy"], default="synthetic")
     p.add_argument("--base-dir", default=str(ROOT), help="project folder; SEG-Y files in <base-dir>/data")
     p.add_argument("--out", default=None, help="output folder (default <base-dir>/output/<mode>)")
     p.add_argument("--dpi", type=int, default=600, help="resolution of the saved images")

@@ -1,0 +1,46 @@
+{
+  "seed": 11,
+  "snr_db": 12.0,
+  "ricker_peak_wavenumber_cpm": 0.03,
+  "depth_range_m": [
+    1000.0,
+    3500.0
+  ],
+  "dz_m": 5.0,
+  "reflectivity_grid_m": 1.0,
+  "gas_water_contact_m": 2190.0,
+  "channels": [
+    {
+      "id": "C1",
+      "top": 2040.0,
+      "thick": 170.0,
+      "half_width": 2400.0,
+      "offset": 0.0,
+      "phase": 0.0
+    },
+    {
+      "id": "C2",
+      "top": 2085.0,
+      "thick": 150.0,
+      "half_width": 1500.0,
+      "offset": 1300.0,
+      "phase": 1.3
+    },
+    {
+      "id": "C3",
+      "top": 2005.0,
+      "thick": 120.0,
+      "half_width": 1200.0,
+      "offset": -1500.0,
+      "phase": 2.4
+    }
+  ],
+  "belt_azimuth_deg": 35.0,
+  "well": {
+    "name": "Synthetic-1",
+    "x": 612000.0,
+    "y": 1060000.0
+  },
+  "polarity": "SEG normal: impedance increase = positive amplitude",
+  "note": "Synthetic replacement of the Simian field dataset; not real data."
+}

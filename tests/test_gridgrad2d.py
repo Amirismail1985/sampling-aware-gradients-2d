@@ -83,3 +83,23 @@ def test_fill_helpers():
     assert runs(m) == [(0, 2), (3, 5), (8, 9)]
     assert close_gaps(m, 1).tolist()[:5] == [True] * 5
     assert drop_short(m, 2).tolist() == [True, True, False, True, True, False, False, False, False]
+
+
+def test_synthetic_dataset_files_are_readable():
+    """The bundled synthetic dataset has the expected geometry and companion files."""
+    from pathlib import Path
+    import pandas as pd
+    segyio = pytest.importorskip("segyio")
+    d = Path(__file__).resolve().parents[1] / "synthetic_data"
+    if not (d / "Inline_S1.segy").is_file():
+        pytest.skip("synthetic_data not built (python scripts/make_synthetic_dataset.py)")
+    for name, ntr in (("Inline_S1", 1201), ("Xline_S2", 801), ("Traverse_S3", 1180)):
+        with segyio.open(str(d / f"{name}.segy"), ignore_geometry=True) as f:
+            assert f.tracecount == ntr and len(f.samples) == 501
+            assert segyio.tools.dt(f) == 5000 and f.samples[0] == 1000
+            x = np.asarray(f.attributes(segyio.TraceField.CDP_X)[:]) / 100.0
+            y = np.asarray(f.attributes(segyio.TraceField.CDP_Y)[:]) / 100.0
+            assert 24.9 < np.median(np.hypot(np.diff(x), np.diff(y))) < 26.0
+    w = pd.read_csv(d / "wells.csv"); assert list(w.columns[:3]) == ["name", "x", "y"]
+    assert len(pd.read_csv(d / "well_intervals.csv")) == 8
+    assert set(pd.read_csv(d / "margins_true.csv").columns) >= {"line", "cdp"}

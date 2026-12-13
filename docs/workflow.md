@@ -4,6 +4,7 @@ The notebook `notebooks/gridgrad2d_workflow.ipynb` runs the steps below in order
 
 | Step | What it does | Paper |
 |---|---|---|
+| – | `MODE`: `synthetic` (small demonstration), `dataset` (bundled synthetic field dataset, `synthetic_data/`) or `segy` (your lines) | – |
 | 0 | Self-test of the Python and plotting set-up | – |
 | 1 | Installs missing packages, downloads SeisGrad at commit `ad7a8f7`, imports everything, runs the SeisGrad unit tests | 3.7 |
 | 2 | All parameters (see `parameters.md`) | – |
