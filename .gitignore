@@ -1,0 +1,8 @@
+output/
+data/*
+!data/README.md
+notebooks/seisgrad-sampling-aware/
+__pycache__/
+*.egg-info/
+.ipynb_checkpoints/
+*.npy
